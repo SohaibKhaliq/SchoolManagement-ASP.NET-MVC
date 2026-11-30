@@ -1,7 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+using SchoolManagement.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+
+// getting connection string from appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// adding database context to the services
+builder.Services.AddDbContext<Database>(
+    options => options.UseMySQL(connectionString));
+
 
 var app = builder.Build();
 
