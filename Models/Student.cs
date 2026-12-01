@@ -28,6 +28,6 @@ namespace SchoolManagement.Models
 
         [DisplayName("Date of Birth")]
         [Required]
-        public DateOnly DOB { get; set; }
+        public DateTime DOB { get; set; }
     }
 }

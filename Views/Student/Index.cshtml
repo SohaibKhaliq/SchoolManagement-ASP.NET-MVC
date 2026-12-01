@@ -1,0 +1,28 @@
+﻿<h1>All Students</h1>
+
+<!-- Show all students in table that we 
+are getting from controller -->
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>DOB</th>
+            <th>CNIC</th>
+
+        </tr>
+    </thead>
+    <tbody>
+		@foreach (var student in Model)
+		{
+			<tr>
+				<td>@student.Name</td>
+				<td>@student.Email</td>
+				<td>@student.Age</td>
+				<td>@student.DOB</td>
+				<td>@student.CNIC</td>
+			</tr>
+		}
+    </tbody>
+</table>
