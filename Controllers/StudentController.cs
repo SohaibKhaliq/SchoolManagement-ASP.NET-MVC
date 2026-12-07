@@ -23,5 +23,33 @@ namespace SchoolManagement.Controllers
             return View(students);
         }
 
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        public IActionResult Store(Student student)
+        {
+            var s1 = new Student();
+            s1.Name = student.Name;
+            s1.Email = student.Email;
+            s1.Age = student.Age;
+            s1.DOB = student.DOB;
+            s1.CNIC = student.CNIC;
+
+            _db.Students.Add(s1);
+            _db.SaveChanges();
+
+            return RedirectToAction("Index");
+
+        }
+
+        public IActionResult Edit(int id)
+        {
+           
+            var student = _db.Students.FirstOrDefault(s=>s.Id == id);
+            return View(student);
+        }
+
     }
 }

@@ -10,7 +10,7 @@ namespace SchoolManagement.Models
         [Required]
         [StringLength(50)]
         [DisplayName("Student Name")]
-        public string Name { get; set; }
+        public string Name { get; set; } 
 
         [Required]
         [EmailAddress]

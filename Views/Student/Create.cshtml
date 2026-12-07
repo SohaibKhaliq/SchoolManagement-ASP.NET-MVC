@@ -1,0 +1,21 @@
+﻿<h1>Create Student Page</h1>
+
+<form asp-action="Store" method="post">
+	
+	<label for="name">Name:</label>
+	<input type="text" id="name" name="name" required />
+
+	<label for="email">Email:</label>
+	<input type="email" id="email" name="email" required />
+
+	<label for="age">Age:</label>
+	<input type="number" id="age" name="age" required />
+
+	<label for="dob">Date of Birth:</label>
+	<input type="date" id="dob" name="dob" required />
+	
+	<label for="cnic">CNIC:</label>
+	<input type="text" id="cnic" name="cnic" required />
+
+	<button type="submit">Create Student</button>
+</form>

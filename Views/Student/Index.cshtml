@@ -5,6 +5,7 @@ are getting from controller -->
 <table>
     <thead>
         <tr>
+            <th>ID</th>
             <th>Name</th>
             <th>Email</th>
             <th>Age</th>
@@ -17,11 +18,15 @@ are getting from controller -->
 		@foreach (var student in Model)
 		{
 			<tr>
+                <td>@student.Id</td>
 				<td>@student.Name</td>
 				<td>@student.Email</td>
 				<td>@student.Age</td>
 				<td>@student.DOB</td>
 				<td>@student.CNIC</td>
+                <td>
+                   <a href="/Student/Edit/@student.Id">Edit</a>
+                </td>
 			</tr>
 		}
     </tbody>
