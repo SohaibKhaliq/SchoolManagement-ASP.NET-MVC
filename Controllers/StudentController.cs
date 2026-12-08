@@ -51,5 +51,22 @@ namespace SchoolManagement.Controllers
             return View(student);
         }
 
+        public IActionResult Update(Student student)
+        {
+            // Update the student in the database
+            var s1 = _db.Students.FirstOrDefault(s => s.Id == student.Id);
+            if (s1 != null)
+            {
+                s1.Name = student.Name;
+                s1.Email = student.Email;
+                s1.Age = student.Age;
+                s1.DOB = student.DOB;
+                s1.CNIC = student.CNIC;
+                _db.Students.Update(s1);
+                _db.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
+
     }
 }

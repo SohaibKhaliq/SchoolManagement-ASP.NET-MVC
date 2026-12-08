@@ -2,4 +2,36 @@
 
 @model Student
 
-<p>@Model.Name</p>
+<form asp-action="Update" method="post">
+
+	<input type="hidden" asp-for="Id" value="@Model.Id" name="id"/>
+
+	<div class="form-group">
+		<label asp-for="Name">Name</label>
+		<input asp-for="Name" class="form-control" value="@Model.Name" />
+		
+	</div>
+	<div class="form-group">
+		<label asp-for="Age">Age</label>
+		<input asp-for="Age" class="form-control" value="@Model.Age" />
+		
+	</div>
+	<div class="form-group">
+		<label asp-for="Email">Email</label>
+		<input asp-for="Email" class="form-control" value="@Model.Email" />
+	</div>
+
+	<div class="form-group">
+		<label asp-for="CNIC">CNIC</label>
+		<input asp-for="CNIC" class="form-control" value="@Model.CNIC" />
+	</div>
+	
+	<div class="form-group">
+		<label asp-for="DOB">Date of Birth</label>
+		<input type="date" value="@Model.DOB.ToString("yyyy-MM-dd")" />
+	</div>
+
+	
+
+	<button type="submit" class="btn btn-primary">Save</button>	
+</form>
